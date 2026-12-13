@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, ExternalLink, Link2, MessageCircle, X } from 'lucide-react';
-import { useLanguage } from '../i18n/LanguageContext';
-import { SUPPORTED_LANGUAGES, type Language } from '../i18n/types';
+import { ID_TRANSLATIONS as t } from '../i18n/id';
 import {
-  buildLocalizedInviteUrl,
-  buildLocalizedWhatsAppInvitationMessage,
-} from '../lib/weddingDataTranslations';
+  buildPersonalizedInviteUrl,
+  buildWhatsAppInvitationMessage,
+} from '../lib/weddingData';
 
 interface ShareWhatsAppModalProps {
   open: boolean;
@@ -30,17 +29,11 @@ function getDefaultShareBaseUrl(): string {
 }
 
 export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
-  const { lang, t } = useLanguage();
   const [baseUrl, setBaseUrl] = useState<string>(() => getDefaultShareBaseUrl());
   const [recipientName, setRecipientName] = useState('');
-  const [guestLang, setGuestLang] = useState<Language>(lang);
   const [customMessage, setCustomMessage] = useState('');
   const [isEdited, setIsEdited] = useState(false);
   const [copiedTarget, setCopiedTarget] = useState<'link' | 'message' | null>(null);
-
-  useEffect(() => {
-    setGuestLang(lang);
-  }, [lang]);
 
   useEffect(() => {
     if (!open) return;
@@ -72,15 +65,15 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
       '://ais-pre-',
     );
     const cleanBase = (baseUrl.trim() || fallback).replace(/\/+$/, '');
-    return buildLocalizedInviteUrl(cleanBase, recipientName, guestLang);
-  }, [baseUrl, recipientName, guestLang]);
+    return buildPersonalizedInviteUrl(cleanBase, recipientName);
+  }, [baseUrl, recipientName]);
 
   const isPreviewDomain =
     personalizedUrl.includes('ais-dev-') || personalizedUrl.includes('ais-pre-');
 
   const generatedMessage = useMemo(
-    () => buildLocalizedWhatsAppInvitationMessage(recipientName, personalizedUrl, guestLang),
-    [recipientName, personalizedUrl, guestLang],
+    () => buildWhatsAppInvitationMessage(recipientName, personalizedUrl),
+    [recipientName, personalizedUrl],
   );
 
   const finalMessage = isEdited ? customMessage : generatedMessage;
@@ -175,31 +168,6 @@ export function ShareWhatsAppModal({ open, onClose }: ShareWhatsAppModalProps) {
               placeholder={t.shareModal.recipientPlaceholder}
               className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] placeholder:text-[#9A9891] focus:outline-none focus:border-[#2D4739]"
             />
-          </div>
-
-          <div>
-            <span className="block text-xs font-medium text-[#141413] mb-1.5">
-              {t.shareModal.languageLabel}
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              {SUPPORTED_LANGUAGES.map((item) => (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => {
-                    setGuestLang(item.code);
-                    setIsEdited(false);
-                  }}
-                  className={`min-h-[38px] px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
-                    guestLang === item.code
-                      ? 'bg-[#2D4739] text-white border-[#2D4739]'
-                      : 'bg-[#FAF9F7] text-[#575652] border-[#E4E2DD] hover:border-[#141413]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
           </div>
 
           <div>

@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
-import { useLanguage } from '../i18n/LanguageContext';
-import { type GalleryCategory, type GalleryPhoto, type GallerySilhouette } from '../lib/weddingData';
-import { getLocalizedGalleryPhotos } from '../lib/weddingDataTranslations';
+import { ID_TRANSLATIONS as t } from '../i18n/id';
+import { GALLERY_PHOTOS, type GalleryCategory, type GalleryPhoto, type GallerySilhouette } from '../lib/weddingData';
 import { ResilientImage } from './ResilientImage';
 
 type FilterTab = 'semua' | GalleryCategory;
@@ -73,7 +72,6 @@ function getGridSpanClass(index: number, total: number, aspect: GalleryPhoto['as
 }
 
 export function GallerySection() {
-  const { lang, t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<FilterTab>('semua');
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
@@ -84,10 +82,10 @@ export function GallerySection() {
       { id: 'cerita', label: t.gallery.tabCerita },
       { id: 'lokasi', label: t.gallery.tabLokasi },
     ],
-    [t],
+    [],
   );
 
-  const photos = useMemo(() => getLocalizedGalleryPhotos(lang), [lang]);
+  const photos = GALLERY_PHOTOS;
 
   const visiblePhotos = useMemo(() => {
     if (activeFilter === 'semua') return photos;

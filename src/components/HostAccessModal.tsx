@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Lock, X } from 'lucide-react';
-import { useLanguage } from '../i18n/LanguageContext';
+import { ID_TRANSLATIONS as t } from '../i18n/id';
 import { HOST_ADMIN_EMAIL, signInWithGoogle } from '../lib/firebase';
 
 interface HostAccessModalProps {
@@ -12,7 +12,6 @@ interface HostAccessModalProps {
 const HOST_PIN = '311226';
 
 export function HostAccessModal({ open, onClose, onVerified }: HostAccessModalProps) {
-  const { t } = useLanguage();
   const [pin, setPin] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(false);

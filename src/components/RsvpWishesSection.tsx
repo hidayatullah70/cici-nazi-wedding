@@ -14,8 +14,8 @@ import {
   where,
 } from 'firebase/firestore';
 import { Check, Edit3, LogOut, Send, Trash2 } from 'lucide-react';
-import { useLanguage } from '../i18n/LanguageContext';
-import type { Language, RelationKey } from '../i18n/types';
+import { ID_TRANSLATIONS as t } from '../i18n/id';
+import type { RelationKey } from '../i18n/types';
 import {
   auth,
   db,
@@ -46,11 +46,10 @@ interface RsvpWishesSectionProps {
   initialGuestName: string;
 }
 
-function formatRelativeDate(ts: Timestamp | null, lang: Language, justNowLabel: string): string {
+function formatRelativeDate(ts: Timestamp | null, justNowLabel: string): string {
   if (!ts) return justNowLabel;
-  const locale = lang === 'en' ? 'en-US' : lang === 'zh' ? 'zh-TW' : 'id-ID';
   try {
-    return ts.toDate().toLocaleDateString(locale, {
+    return ts.toDate().toLocaleDateString('id-ID', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -70,7 +69,6 @@ const RELATION_KEYS: RelationKey[] = [
 ];
 
 export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) {
-  const { lang, t } = useLanguage();
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
@@ -618,7 +616,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                               </>
                             )}
                             <span aria-hidden="true">·</span>
-                            <span>{formatRelativeDate(wish.createdAt, lang, t.rsvp.justNow)}</span>
+                            <span>{formatRelativeDate(wish.createdAt, t.rsvp.justNow)}</span>
                           </div>
                         </div>
 

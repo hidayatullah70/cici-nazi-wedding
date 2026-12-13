@@ -15,18 +15,18 @@ import { RsvpWishesSection } from './components/RsvpWishesSection';
 import { WeddingGiftSection } from './components/WeddingGiftSection';
 import { HostLinkGenerator } from './components/HostLinkGenerator';
 import { HostAccessModal } from './components/HostAccessModal';
-import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { BottomTabBar } from './components/BottomTabBar';
 import { ResilientImage } from './components/ResilientImage';
-import { useLanguage } from './i18n/LanguageContext';
+import { ID_TRANSLATIONS as t } from './i18n/id';
 import { weddingAudio } from './lib/audioEngine';
 import { auth, HOST_ADMIN_EMAIL } from './lib/firebase';
-import { type StoryChapter } from './lib/weddingData';
 import {
-  buildLocalizedGoogleCalendarUrl,
-  getLocalizedCoupleData,
-  getLocalizedStoryChapters,
-  getLocalizedWeddingEvents,
-} from './lib/weddingDataTranslations';
+  buildGoogleCalendarUrl,
+  COUPLE_DATA,
+  STORY_CHAPTERS,
+  WEDDING_EVENTS,
+  type StoryChapter,
+} from './lib/weddingData';
 
 function getGuestNameFromUrl(): string {
   try {
@@ -81,15 +81,14 @@ function getStoryFrameClasses(shape: StoryChapter['frameShape']): {
 }
 
 export default function App() {
-  const { lang, t } = useLanguage();
   const [invitedGuestName, setInvitedGuestName] = useState<string>(() => getGuestNameFromUrl());
   const [isAdminMode, setIsAdminMode] = useState<boolean>(() => getIsAdminModeFromUrl());
   const [hostGateOpen, setHostGateOpen] = useState(false);
   const [isOpened, setIsOpened] = useState(false);
 
-  const coupleData = getLocalizedCoupleData(lang);
-  const weddingEvents = getLocalizedWeddingEvents(lang);
-  const storyChapters = getLocalizedStoryChapters(lang);
+  const coupleData = COUPLE_DATA;
+  const weddingEvents = WEDDING_EVENTS;
+  const storyChapters = STORY_CHAPTERS;
 
   const handleOpenInvitation = () => {
     setIsOpened(true);
@@ -138,19 +137,19 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Top Bar Contract: 3 zones (Wordmark — nav links — 1 primary CTA) */}
-        <header className="sticky top-0 z-30 h-14 sm:h-16 bg-[#FAF9F7]/95 backdrop-blur-sm border-b border-[#E4E2DD]">
-          <div className="max-w-6xl mx-auto h-full px-4 sm:px-10 flex items-center justify-between gap-3 sm:gap-8">
+        {/* Floating Pill Navbar */}
+        <div className="sticky top-3 z-30 px-3 sm:px-6 flex justify-start sm:justify-center pr-16 sm:pr-6 pointer-events-none">
+          <header className="pointer-events-auto h-11 sm:h-12 px-4 sm:px-5 bg-[#FAF9F7]/90 backdrop-blur-md border border-[#E4E2DD] shadow-sm rounded-full flex items-center gap-4 sm:gap-7 max-w-full">
             <a
               href="#beranda"
-              className="font-editorial text-[clamp(1.2rem,5vw,1.5rem)] font-semibold tracking-tight text-[#141413] whitespace-nowrap shrink-0"
+              className="font-editorial text-[clamp(1.1rem,4.5vw,1.35rem)] font-semibold tracking-tight text-[#141413] whitespace-nowrap shrink-0"
             >
               Cici &amp; Nazi
             </a>
 
             <nav
               aria-label={t.nav.ariaMainNav}
-              className="hidden md:flex items-center gap-7 text-sm font-medium text-[#575652]"
+              className="hidden md:flex items-center gap-6 text-xs sm:text-sm font-medium text-[#575652]"
             >
               <a
                 href="#mempelai"
@@ -176,24 +175,16 @@ export default function App() {
               >
                 {t.nav.gallery}
               </a>
-              <a
-                href="#rsvp"
-                className="hover:text-[#141413] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-              >
-                {t.nav.rsvp}
-              </a>
             </nav>
 
-            <div className="flex items-center shrink-0">
-              <a
-                href="#rsvp"
-                className="inline-flex items-center justify-center min-h-[40px] sm:min-h-[42px] px-4 sm:px-5 py-2 bg-[#2D4739] text-white text-xs font-medium rounded-full hover:bg-[#1F352B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4739] transition-colors whitespace-nowrap shrink-0"
-              >
-                {t.nav.rsvpCta}
-              </a>
-            </div>
-          </div>
-        </header>
+            <a
+              href="#rsvp"
+              className="hidden md:inline-flex items-center justify-center min-h-[34px] px-4 py-1.5 bg-[#2D4739] text-white text-xs font-medium rounded-full hover:bg-[#1F352B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D4739] transition-colors whitespace-nowrap shrink-0"
+            >
+              {t.nav.rsvpCta}
+            </a>
+          </header>
+        </div>
 
         <main>
           {/* Hero Section: Balanced 2-Column Editorial Split with Sculpted Arch Portrait */}
@@ -642,7 +633,7 @@ export default function App() {
                             <span>{t.events.mapsCta}</span>
                           </a>
                           <a
-                            href={buildLocalizedGoogleCalendarUrl(event, lang)}
+                            href={buildGoogleCalendarUrl(event)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#E4E2DD] text-[#141413] text-xs font-medium hover:bg-[#FAF9F7] transition-colors whitespace-nowrap"
@@ -718,11 +709,9 @@ export default function App() {
           </div>
         </footer>
 
-        {/* Floating Language Switcher (Bottom-Left) */}
-        <LanguageSwitcher />
-
-        {/* Floating Music Controller (Bottom-Right) */}
+        {/* Floating Music Controller (Top-Right) & Mobile Bottom Tab Bar */}
         {isOpened && <MusicPlayer />}
+        {isOpened && <BottomTabBar />}
 
         {/* PIN / Admin Google Verification for Host Link Generator */}
         <HostAccessModal

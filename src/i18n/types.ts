@@ -1,15 +1,3 @@
-export type Language = 'id' | 'en' | 'zh';
-
-export const SUPPORTED_LANGUAGES: {
-  code: Language;
-  shortLabel: string;
-  label: string;
-}[] = [
-  { code: 'id', shortLabel: 'ID', label: 'Indonesia' },
-  { code: 'en', shortLabel: 'EN', label: 'English' },
-  { code: 'zh', shortLabel: '繁中', label: '繁體中文' },
-];
-
 export type RelationKey =
   | 'Sahabat & Kerabat'
   | 'Keluarga Mempelai Wanita'

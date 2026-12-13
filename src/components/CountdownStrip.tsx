@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLanguage } from '../i18n/LanguageContext';
+import { ID_TRANSLATIONS as t } from '../i18n/id';
 import { COUPLE_DATA } from '../lib/weddingData';
 
 interface TimeLeft {
@@ -25,7 +25,6 @@ function calculateTimeLeft(targetIso: string): TimeLeft {
 }
 
 export function CountdownStrip() {
-  const { t } = useLanguage();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() =>
     calculateTimeLeft(COUPLE_DATA.targetDateIso),
   );

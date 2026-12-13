@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { Check, Copy, CreditCard, Download, QrCode } from 'lucide-react';
-import { useLanguage } from '../i18n/LanguageContext';
+import { ID_TRANSLATIONS as t } from '../i18n/id';
 import { BANK_ACCOUNTS } from '../lib/weddingData';
 
 export function WeddingGiftSection() {
-  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'transfer' | 'barcode'>('transfer');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const qrRefs = useRef<Record<string, HTMLDivElement | null>>({});

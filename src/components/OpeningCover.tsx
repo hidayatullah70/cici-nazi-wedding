@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowRight, Music2 } from 'lucide-react';
-import { useLanguage } from '../i18n/LanguageContext';
-import { getLocalizedCoupleData } from '../lib/weddingDataTranslations';
+import { ID_TRANSLATIONS as t } from '../i18n/id';
+import { COUPLE_DATA } from '../lib/weddingData';
 import { ResilientImage } from './ResilientImage';
 
 interface OpeningCoverProps {
@@ -10,8 +10,7 @@ interface OpeningCoverProps {
 }
 
 export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
-  const { lang, t } = useLanguage();
-  const coupleData = getLocalizedCoupleData(lang);
+  const coupleData = COUPLE_DATA;
 
   return (
     <motion.div
