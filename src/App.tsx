@@ -197,7 +197,7 @@ export default function App() {
                     <span aria-hidden="true">·</span>
                     <span>{t.hero.city}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">04.04.2027</span>
+                    <span className="font-mono tabular-nums">29.05.2027</span>
                   </div>
 
                   <h1 className="mt-5 sm:mt-6 font-editorial text-[clamp(2.35rem,10vw,4.75rem)] leading-[1.03] tracking-tight text-[#141413] text-balance">
@@ -688,10 +688,28 @@ export default function App() {
             </div>
           </div>
 
-          <div className="max-w-6xl mx-auto mt-10 sm:mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-white/55">
-            <span className="leading-relaxed">
-              {t.footer.summaryLine}
-            </span>
+          <div className="max-w-6xl mx-auto mt-10 sm:mt-12 pt-6 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4 text-xs text-white/55">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+              <span className="leading-relaxed">
+                Copyright &copy; {new Date().getFullYear()}{' '}
+                <a
+                  href="https://bionora.my.id"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold no-underline hover:opacity-80 transition-opacity"
+                >
+                  <span className="text-white">Bionora</span>
+                  <span className="text-cyan-400">Dev</span>
+                </a>{' '}
+                - All Rights Reserved
+              </span>
+              <span aria-hidden="true" className="hidden md:inline text-white/25">
+                ·
+              </span>
+              <span className="hidden md:inline leading-relaxed">
+                {t.footer.summaryLine}
+              </span>
+            </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span>{t.footer.exclusiveNote}</span>
               <span aria-hidden="true" className="text-white/25">

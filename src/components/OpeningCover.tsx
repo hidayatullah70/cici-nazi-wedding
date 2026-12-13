@@ -72,9 +72,7 @@ export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pb-12 sm:pb-8 text-[11px] sm:text-xs text-[#6B6A66]">
-            <span>Masjid At-Tien TMII</span>
-            <span aria-hidden="true">·</span>
-            <span>Balai Sarbini Jakarta</span>
+            <span>Kediaman Mempelai Wanita - Poris Plawad Tangerang</span>
           </div>
         </div>
 
@@ -98,7 +96,7 @@ export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent lg:hidden" />
                 <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-2 text-white lg:hidden">
                   <span className="font-editorial text-xl sm:text-2xl italic">Cici &amp; Nazi</span>
-                  <span className="text-[11px] sm:text-xs font-mono tabular-nums">04.04.27</span>
+                  <span className="text-[11px] sm:text-xs font-mono tabular-nums">29.05.27</span>
                 </div>
               </div>
             </div>
