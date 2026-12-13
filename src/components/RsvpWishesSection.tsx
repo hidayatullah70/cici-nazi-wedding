@@ -343,7 +343,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
           {/* Left: RSVP Form */}
           <div
             id="rsvp-form-card"
-            className="lg:col-span-5 bg-white border border-[#E4E2DD] p-5 sm:p-8 min-w-0"
+            className="lg:col-span-5 bg-white border border-[#E4E2DD] rounded-3xl shadow-xs p-5 sm:p-8 min-w-0"
           >
             <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#E4E2DD]">
               <div>
@@ -382,7 +382,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                   placeholder={t.rsvp.namePlaceholder}
-                  className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] placeholder:text-[#9A9891] focus:outline-none focus:border-[#2D4739]"
+                  className="w-full px-4 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] rounded-2xl text-sm text-[#141413] placeholder:text-[#9A9891] focus:outline-none focus:border-[#2D4739] transition-colors"
                 />
               </div>
 
@@ -394,7 +394,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                   id="guest-relation"
                   value={relationship}
                   onChange={(e) => setRelationship(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] focus:outline-none focus:border-[#2D4739]"
+                  className="w-full px-4 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] rounded-2xl text-sm text-[#141413] focus:outline-none focus:border-[#2D4739] transition-colors"
                 >
                   {RELATION_KEYS.map((key) => (
                     <option key={key} value={key}>
@@ -414,10 +414,10 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                       key={status}
                       type="button"
                       onClick={() => handleAttendanceChange(status)}
-                      className={`min-h-[44px] px-2 sm:px-3 py-2 text-[11px] sm:text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`min-h-[44px] px-2.5 sm:px-3.5 py-2 rounded-full text-[11px] sm:text-xs font-medium border transition-all active:scale-[0.98] whitespace-nowrap cursor-pointer ${
                         attendance === status
-                          ? 'bg-[#2D4739] text-white border-[#2D4739]'
-                          : 'bg-[#FAF9F7] text-[#575652] border-[#E4E2DD] hover:border-[#141413]'
+                          ? 'bg-[#2D4739] text-white border-[#2D4739] shadow-xs'
+                          : 'bg-[#FAF9F7] text-[#575652] border-[#E4E2DD] hover:border-[#2D4739]/40 hover:text-[#141413]'
                       }`}
                     >
                       {t.rsvp.attendanceShort[status]}
@@ -436,7 +436,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                       id="guest-session"
                       value={session}
                       onChange={(e) => setSession(e.target.value as SessionChoice)}
-                      className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] focus:outline-none focus:border-[#2D4739]"
+                      className="w-full px-4 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] rounded-2xl text-sm text-[#141413] focus:outline-none focus:border-[#2D4739] transition-colors"
                     >
                       <option value="keduanya">{t.rsvp.sessionOptions.keduanya}</option>
                       <option value="akad">{t.rsvp.sessionOptions.akad}</option>
@@ -452,7 +452,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                       id="guest-count"
                       value={guestCount}
                       onChange={(e) => setGuestCount(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] font-mono tabular-nums focus:outline-none focus:border-[#2D4739]"
+                      className="w-full px-4 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] rounded-2xl text-sm text-[#141413] font-mono tabular-nums focus:outline-none focus:border-[#2D4739] transition-colors"
                     >
                       {[1, 2, 3, 4, 5].map((num) => (
                         <option key={num} value={num}>
@@ -482,18 +482,18 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.rsvp.messagePlaceholder}
-                  className="w-full px-3.5 py-2.5 bg-[#FAF9F7] border border-[#E4E2DD] text-sm text-[#141413] placeholder:text-[#9A9891] focus:outline-none focus:border-[#2D4739] resize-y"
+                  className="w-full px-4 py-3 bg-[#FAF9F7] border border-[#E4E2DD] rounded-2xl text-sm text-[#141413] placeholder:text-[#9A9891] focus:outline-none focus:border-[#2D4739] transition-colors resize-y"
                 />
               </div>
 
               {formError && (
-                <p role="alert" className="text-xs text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] px-3.5 py-2.5">
+                <p role="alert" className="text-xs text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] rounded-2xl px-4 py-2.5">
                   {formError}
                 </p>
               )}
 
               {formSuccess && (
-                <p role="status" className="flex items-center gap-2 text-xs text-[#1F352B] bg-[#ECFDF5] border border-[#A7F3D0] px-3.5 py-2.5">
+                <p role="status" className="flex items-center gap-2 text-xs text-[#1F352B] bg-[#ECFDF5] border border-[#A7F3D0] rounded-2xl px-4 py-2.5">
                   <Check className="w-4 h-4 shrink-0" />
                   <span>{formSuccess}</span>
                 </p>
@@ -503,7 +503,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#2D4739] text-white text-sm font-medium hover:bg-[#1F352B] disabled:opacity-60 transition-colors whitespace-nowrap cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-[#2D4739] text-white text-sm font-medium shadow-sm hover:bg-[#1F352B] active:scale-[0.99] disabled:opacity-60 transition-all whitespace-nowrap cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>
@@ -518,7 +518,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="px-4 py-3 border border-[#E4E2DD] text-sm text-[#575652] hover:text-[#141413] whitespace-nowrap cursor-pointer"
+                    className="min-h-[46px] px-5 py-3 rounded-full border border-[#E4E2DD] text-sm text-[#575652] hover:text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     {t.rsvp.cancelEdit}
                   </button>
@@ -534,7 +534,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                 {t.rsvp.wishesTitle}
               </h3>
 
-              <div className="inline-flex items-center gap-1 p-1 bg-[#EFECE6] max-w-full overflow-x-auto self-start sm:self-auto" role="tablist" aria-label={t.rsvp.filterAria}>
+              <div className="inline-flex items-center gap-1 p-1 bg-[#EFECE6] rounded-full max-w-full overflow-x-auto self-start sm:self-auto" role="tablist" aria-label={t.rsvp.filterAria}>
                 {(
                   [
                     { key: 'all', label: t.rsvp.filterAll },
@@ -549,7 +549,7 @@ export function RsvpWishesSection({ initialGuestName }: RsvpWishesSectionProps) 
                     role="tab"
                     aria-selected={filter === tab.key}
                     onClick={() => setFilter(tab.key)}
-                    className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`min-h-[36px] px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       filter === tab.key
                         ? 'bg-white text-[#141413] shadow-xs'
                         : 'text-[#575652] hover:text-[#141413]'

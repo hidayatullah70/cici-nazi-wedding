@@ -57,7 +57,7 @@ export function WeddingGiftSection() {
           </div>
 
           <div
-            className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-[#F2F1EE] w-full sm:w-auto"
+            className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-[#F2F1EE] rounded-full w-full sm:w-auto"
             role="tablist"
             aria-label={t.gift.methodAria}
           >
@@ -66,7 +66,7 @@ export function WeddingGiftSection() {
               role="tab"
               aria-selected={activeTab === 'transfer'}
               onClick={() => setActiveTab('transfer')}
-              className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-3 sm:px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-4 sm:px-5 py-2 rounded-full text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                 activeTab === 'transfer'
                   ? 'bg-white text-[#141413] shadow-xs'
                   : 'text-[#575652] hover:text-[#141413]'
@@ -80,7 +80,7 @@ export function WeddingGiftSection() {
               role="tab"
               aria-selected={activeTab === 'barcode'}
               onClick={() => setActiveTab('barcode')}
-              className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-3 sm:px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-4 sm:px-5 py-2 rounded-full text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                 activeTab === 'barcode'
                   ? 'bg-white text-[#141413] shadow-xs'
                   : 'text-[#575652] hover:text-[#141413]'
@@ -99,7 +99,7 @@ export function WeddingGiftSection() {
               return (
                 <div
                   key={account.id}
-                  className="bg-[#FAF9F7] border border-[#E4E2DD] p-5 sm:p-8 flex flex-col justify-between gap-7 sm:gap-8 min-w-0"
+                  className="bg-[#FAF9F7] border border-[#E4E2DD] rounded-3xl shadow-xs p-5 sm:p-8 flex flex-col justify-between gap-7 sm:gap-8 min-w-0"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -124,7 +124,7 @@ export function WeddingGiftSection() {
                     <button
                       type="button"
                       onClick={() => void copyText(account.id, account.accountNumberClean)}
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 bg-[#141413] text-white text-xs font-medium hover:bg-[#2D4739] transition-colors whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#141413] text-white text-xs font-medium shadow-xs hover:bg-[#2D4739] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
                     >
                       {isCopied ? (
                         <>
@@ -142,7 +142,7 @@ export function WeddingGiftSection() {
                     <button
                       type="button"
                       onClick={() => setActiveTab('barcode')}
-                      className="min-h-[44px] inline-flex items-center text-xs font-medium text-[#2D4739] hover:underline whitespace-nowrap cursor-pointer"
+                      className="min-h-[44px] px-4 py-2 rounded-full inline-flex items-center text-xs font-medium text-[#2D4739] hover:bg-[#EFECE6] transition-colors whitespace-nowrap cursor-pointer"
                     >
                       {t.gift.viewBarcode}
                     </button>
@@ -156,7 +156,7 @@ export function WeddingGiftSection() {
             {BANK_ACCOUNTS.map((account) => (
               <div
                 key={account.id}
-                className="bg-[#FAF9F7] border border-[#E4E2DD] p-5 sm:p-8 flex flex-col items-center text-center min-w-0"
+                className="bg-[#FAF9F7] border border-[#E4E2DD] rounded-3xl shadow-xs p-5 sm:p-8 flex flex-col items-center text-center min-w-0"
               >
                 <p className="text-xs tracking-[0.14em] text-[#2D4739] font-medium">
                   {t.gift.qrisPrefix} · {account.bankShort}
@@ -172,7 +172,7 @@ export function WeddingGiftSection() {
                   ref={(el) => {
                     qrRefs.current[account.id] = el;
                   }}
-                  className="mt-5 sm:mt-6 p-3.5 sm:p-4 bg-white border border-[#E4E2DD] max-w-full [&>canvas]:max-w-full [&>canvas]:h-auto"
+                  className="mt-5 sm:mt-6 p-4 bg-white border border-[#E4E2DD] rounded-2xl max-w-full [&>canvas]:max-w-full [&>canvas]:h-auto"
                 >
                   <QRCodeCanvas
                     value={account.qrisPayload}
@@ -194,7 +194,7 @@ export function WeddingGiftSection() {
                     onClick={() =>
                       downloadBarcode(account.id, account.accountHolder, account.bankShort)
                     }
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 bg-[#2D4739] text-white text-xs font-medium hover:bg-[#1F352B] transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#2D4739] text-white text-xs font-medium shadow-xs hover:bg-[#1F352B] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5 shrink-0" />
                     <span>{t.gift.downloadBtn}</span>
@@ -203,7 +203,7 @@ export function WeddingGiftSection() {
                   <button
                     type="button"
                     onClick={() => void copyText(`${account.id}-qr`, account.accountNumberClean)}
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 border border-[#E4E2DD] bg-white text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#E4E2DD] bg-white text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
                   >
                     {copiedId === `${account.id}-qr` ? (
                       <>
