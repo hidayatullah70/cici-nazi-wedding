@@ -25,8 +25,8 @@ export const EVENTS_EN = {
   akad: {
     title: 'Solemnization (Akad Nikah)',
     subtitle: 'Sacred Vows & Prayers',
-    dayName: 'Thursday',
-    dateDisplay: 'December 31, 2026',
+    dayName: 'Sunday',
+    dateDisplay: 'April 4, 2027',
     timeDisplay: '08:00 – 10:30 WIB',
     venueAddress: 'Taman Mini Indonesia Indah (TMII), Jl. Raya Taman Mini, East Jakarta',
     dressCode: 'Ivory, Off-White, or Neutral Tones',
@@ -35,8 +35,8 @@ export const EVENTS_EN = {
   resepsi: {
     title: 'Wedding Reception',
     subtitle: 'New Year Celebration & Gathering',
-    dayName: 'Friday',
-    dateDisplay: 'January 1, 2027',
+    dayName: 'Sunday',
+    dateDisplay: 'April 4, 2027',
     timeDisplay: '11:00 – 15:00 WIB',
     venueAddress: 'Jl. Jend. Sudirman Kav. 50, Semanggi, South Jakarta',
     dressCode: 'Modern Formal — Sage, Charcoal, or Champagne',
@@ -70,11 +70,11 @@ export const STORIES_EN = [
     imageAlt: 'Warm engagement moment of Cici and Nazi in matching sage and ivory attire',
   },
   {
-    year: '2026 — 2027',
+    year: '2027',
     location: 'Masjid At-Tien & Balai Sarbini',
-    title: 'Closing the Year with Sacred Vows',
+    title: 'Uniting Our Steps in Sacred Vows',
     summary:
-      'Choosing December 31, 2026 to exchange our vows at Masjid At-Tien TMII, and welcoming January 1, 2027 with loved ones at Balai Sarbini Jakarta.',
+      'Choosing April 4, 2027 to exchange our vows at Masjid At-Tien TMII, and celebrating our reception with loved ones at Balai Sarbini Jakarta.',
     imageAlt: 'Cici and Nazi gazing lovingly beneath a travertine arch toward their wedding day',
   },
 ];
@@ -122,12 +122,12 @@ export const GALLERY_EN: Record<string, { alt: string; caption: string; location
   },
   'akad-venue': {
     alt: 'Masjid At-Tien TMII courtyard prepared for the morning solemnization',
-    caption: 'Masjid At-Tien TMII — December 31, 2026',
+    caption: 'Masjid At-Tien TMII — April 4, 2027',
     location: 'Solemnization Venue · East Jakarta',
   },
   'resepsi-venue': {
     alt: 'Balai Sarbini Jakarta reception hall with modern warm lighting',
-    caption: 'Balai Sarbini Jakarta — January 1, 2027',
+    caption: 'Balai Sarbini Jakarta — April 4, 2027',
     location: 'Reception Venue · South Jakarta',
   },
 };

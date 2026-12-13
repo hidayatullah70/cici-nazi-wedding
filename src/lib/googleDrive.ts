@@ -16,8 +16,8 @@ const ATTENDANCE_TEXT: Record<WishRecord['attendance'], string> = {
 };
 
 const SESSION_TEXT: Record<WishRecord['session'], string> = {
-  akad: 'Akad Nikah (31 Des 2026)',
-  resepsi: 'Resepsi (1 Jan 2027)',
+  akad: 'Akad Nikah (4 Apr 2027)',
+  resepsi: 'Resepsi (4 Apr 2027)',
   keduanya: 'Akad & Resepsi',
   tidak_hadir: 'Titip Doa',
 };

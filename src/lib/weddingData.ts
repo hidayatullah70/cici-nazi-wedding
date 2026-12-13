@@ -82,7 +82,7 @@ export const COUPLE_DATA = {
   },
   heroImage: '/src/assets/images/hero_couple_editorial_1796983010722.jpg',
   heroImageAlt: 'Potret editorial Cici Prihartini dan Nazi Rinaldi di aula arsitektur travertine',
-  targetDateIso: '2026-12-31T08:00:00+07:00',
+  targetDateIso: '2027-04-04T08:00:00+07:00',
   quote: {
     arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً',
     translation:
@@ -97,10 +97,10 @@ export const WEDDING_EVENTS: WeddingEventItem[] = [
     indexLabel: '01',
     title: 'Akad Nikah',
     subtitle: 'Ijab Qabul & Doa Bersama',
-    dayName: 'Kamis',
-    dateDisplay: '31 Desember 2026',
-    isoStart: '20261231T010000Z', // 08:00 WIB
-    isoEnd: '20261231T033000Z',   // 10:30 WIB
+    dayName: 'Minggu',
+    dateDisplay: '4 April 2027',
+    isoStart: '20270404T010000Z', // 08:00 WIB
+    isoEnd: '20270404T033000Z',   // 10:30 WIB
     timeDisplay: '08.00 – 10.30 WIB',
     venueName: 'Masjid At-Tien',
     venueAddress: 'Taman Mini Indonesia Indah (TMII), Jl. Raya Taman Mini, Jakarta Timur',
@@ -114,10 +114,10 @@ export const WEDDING_EVENTS: WeddingEventItem[] = [
     indexLabel: '02',
     title: 'Resepsi Pernikahan',
     subtitle: 'Perjamuan & Silaturahmi Awal Tahun',
-    dayName: 'Jumat',
-    dateDisplay: '1 Januari 2027',
-    isoStart: '20270101T040000Z', // 11:00 WIB
-    isoEnd: '20270101T080000Z',   // 15:00 WIB
+    dayName: 'Minggu',
+    dateDisplay: '4 April 2027',
+    isoStart: '20270404T040000Z', // 11:00 WIB
+    isoEnd: '20270404T080000Z',   // 15:00 WIB
     timeDisplay: '11.00 – 15.00 WIB',
     venueName: 'Balai Sarbini Jakarta',
     venueAddress: 'Jl. Jend. Sudirman Kav. 50, Semanggi, Jakarta Selatan',
@@ -164,11 +164,11 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   },
   {
     chapterNumber: '04',
-    year: '2026 — 2027',
+    year: '2027',
     location: 'Masjid At-Tien & Balai Sarbini',
-    title: 'Menutup Tahun dengan Janji Suci',
+    title: 'Menyatukan Langkah dalam Janji Suci',
     summary:
-      'Memilih 31 Desember 2026 untuk mengikat akad suci di Masjid At-Tien TMII, dan menyambut fajar 1 Januari 2027 bersama orang-orang tersayang di Balai Sarbini Jakarta.',
+      'Memilih 4 April 2027 untuk mengikat akad suci di Masjid At-Tien TMII, sekaligus merayakan resepsi bersama orang-orang tersayang di Balai Sarbini Jakarta.',
     image: '/src/assets/images/story_sacred_promise_1796992069867.jpg',
     imageAlt: 'Cici dan Nazi saling menatap penuh kasih di bawah lengkungan batu travertine menuju hari akad nikah',
     frameShape: 'dome',
@@ -260,7 +260,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     id: 'akad-venue',
     src: '/src/assets/images/venue_akad_masjid_1796982995975.jpg',
     alt: 'Pelataran Masjid At-Tien TMII untuk akad nikah pagi hari',
-    caption: 'Masjid At-Tien TMII — 31 Desember 2026',
+    caption: 'Masjid At-Tien TMII — 4 April 2027',
     location: 'Lokasi Akad · Jakarta Timur',
     category: 'lokasi',
     silhouette: 'arch',
@@ -270,7 +270,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     id: 'resepsi-venue',
     src: '/src/assets/images/venue_resepsi_ballroom_1796983002780.jpg',
     alt: 'Ruang resepsi Balai Sarbini Jakarta dengan tata cahaya modern',
-    caption: 'Balai Sarbini Jakarta — 1 Januari 2027',
+    caption: 'Balai Sarbini Jakarta — 4 April 2027',
     location: 'Lokasi Resepsi · Jakarta Selatan',
     category: 'lokasi',
     silhouette: 'leaf-left',
@@ -339,9 +339,9 @@ export function buildWhatsAppInvitationMessage(guestName: string, shareUrl: stri
     `*Nazi Rinaldi*`,
     `Putera dari Bpk. Nawawi & Ibu Nurhayati`,
     ``,
-    `• *Akad Nikah*: Kamis, 31 Desember 2026 (08.00 – 10.30 WIB)`,
+    `• *Akad Nikah*: Minggu, 4 April 2027 (08.00 – 10.30 WIB)`,
     `  Masjid At-Tien, Taman Mini Indonesia Indah`,
-    `• *Resepsi*: Jumat, 1 Januari 2027 (11.00 – 15.00 WIB)`,
+    `• *Resepsi*: Minggu, 4 April 2027 (11.00 – 15.00 WIB)`,
     `  Balai Sarbini Jakarta`,
     ``,
     `Buka undangan digital khusus untuk Anda melalui tautan berikut:`,

@@ -206,7 +206,7 @@ export default function App() {
                     <span aria-hidden="true">·</span>
                     <span>{t.hero.city}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">31.12.2026 — 01.01.2027</span>
+                    <span className="font-mono tabular-nums">04.04.2027</span>
                   </div>
 
                   <h1 className="mt-5 sm:mt-6 font-editorial text-[clamp(2.35rem,10vw,4.75rem)] leading-[1.03] tracking-tight text-[#141413] text-balance">

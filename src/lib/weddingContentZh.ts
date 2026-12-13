@@ -25,8 +25,8 @@ export const EVENTS_ZH = {
   akad: {
     title: '伊斯蘭證婚儀式 (Akad Nikah)',
     subtitle: '神聖盟約與共同祈禱',
-    dayName: '星期四',
-    dateDisplay: '2026年12月31日',
+    dayName: '星期日',
+    dateDisplay: '2027年4月4日',
     timeDisplay: '08:00 – 10:30 WIB',
     venueAddress: 'Taman Mini Indonesia Indah (TMII), Jl. Raya Taman Mini, 東雅加達',
     dressCode: '象牙白、米白色或柔和中性色系',
@@ -35,8 +35,8 @@ export const EVENTS_ZH = {
   resepsi: {
     title: '結婚喜宴',
     subtitle: '新年婚宴與親友歡聚',
-    dayName: '星期五',
-    dateDisplay: '2027年1月1日',
+    dayName: '星期日',
+    dateDisplay: '2027年4月4日',
     timeDisplay: '11:00 – 15:00 WIB',
     venueAddress: 'Jl. Jend. Sudirman Kav. 50, Semanggi, 南雅加達',
     dressCode: '現代正裝 — 鼠尾草綠、炭灰色或香檳金',
@@ -70,11 +70,11 @@ export const STORIES_ZH = [
     imageAlt: 'Cici 與 Nazi 身穿鼠尾草綠與象牙白禮服的溫馨訂婚時刻',
   },
   {
-    year: '2026 — 2027',
+    year: '2027',
     location: 'Masjid At-Tien & Balai Sarbini',
-    title: '以神聖誓約為歲末畫下句點',
+    title: '以神聖誓約攜手邁向新篇',
     summary:
-      '我們選擇在 2026年12月31日於 Masjid At-Tien TMII 許下神聖婚約，並於 2027年1月1日清晨在雅加達 Balai Sarbini 與摯愛親友共迎新年。',
+      '我們選擇在 2027年4月4日於 Masjid At-Tien TMII 許下神聖婚約，並於同日在雅加達 Balai Sarbini 與摯愛親友共慶良辰。',
     imageAlt: 'Cici 與 Nazi 在石灰華拱門下深情相望，迎向大喜之日',
   },
 ];
@@ -122,12 +122,12 @@ export const GALLERY_ZH: Record<string, { alt: string; caption: string; location
   },
   'akad-venue': {
     alt: 'Masjid At-Tien TMII 清真寺清晨證婚場地外觀',
-    caption: 'Masjid At-Tien TMII — 2026年12月31日',
+    caption: 'Masjid At-Tien TMII — 2027年4月4日',
     location: '證婚場地 · 東雅加達',
   },
   'resepsi-venue': {
     alt: '雅加達 Balai Sarbini 現代溫暖燈光的喜宴大廳',
-    caption: '雅加達 Balai Sarbini — 2027年1月1日',
+    caption: '雅加達 Balai Sarbini — 2027年4月4日',
     location: '喜宴場地 · 南雅加達',
   },
 };

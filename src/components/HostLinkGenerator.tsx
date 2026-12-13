@@ -68,8 +68,8 @@ const ATTENDANCE_LABELS: Record<AttendanceStatus, string> = {
 };
 
 const SESSION_LABELS: Record<SessionChoice, string> = {
-  akad: 'Akad (31 Des)',
-  resepsi: 'Resepsi (1 Jan)',
+  akad: 'Akad (4 Apr)',
+  resepsi: 'Resepsi (4 Apr)',
   keduanya: 'Akad & Resepsi',
   tidak_hadir: 'Titip Doa',
 };

@@ -99,7 +99,7 @@ export function OpeningCover({ guestName, onOpen }: OpeningCoverProps) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent lg:hidden" />
                 <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-2 text-white lg:hidden">
                   <span className="font-editorial text-xl sm:text-2xl italic">Cici &amp; Nazi</span>
-                  <span className="text-[11px] sm:text-xs font-mono tabular-nums">31.12.26 — 01.01.27</span>
+                  <span className="text-[11px] sm:text-xs font-mono tabular-nums">04.04.27</span>
                 </div>
               </div>
             </div>
