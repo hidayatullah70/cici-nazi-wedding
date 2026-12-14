@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, type User as FirebaseUser } from 'firebase/auth';
 import {
   collection,
@@ -24,7 +24,6 @@ import {
   MessageCircle,
   RefreshCw,
   Trash2,
-  Upload,
   User,
   Users,
 } from 'lucide-react';
@@ -57,7 +56,6 @@ import {
   formatBulkGuestLine,
   isContactPickerSupported,
   parseBulkGuestLine,
-  parseVcfContacts,
   pickPhoneContacts,
   type PickedContact,
 } from '../lib/contactPicker';
@@ -123,8 +121,6 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
   // Copy feedback
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [contactNotice, setContactNotice] = useState<string | null>(null);
-  const singleVcfRef = useRef<HTMLInputElement | null>(null);
-  const bulkVcfRef = useRef<HTMLInputElement | null>(null);
   const contactPickerSupported = useMemo(() => isContactPickerSupported(), []);
 
   // Live RSVP & Wishes state
@@ -247,6 +243,10 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
     () => buildWhatsAppHref(finalMessage, recipientPhone),
     [finalMessage, recipientPhone],
   );
+  const singleWhatsappPickerHref = useMemo(
+    () => buildWhatsAppHref(finalMessage),
+    [finalMessage],
+  );
 
   const bulkGuests = useMemo(() => {
     return bulkInput
@@ -292,7 +292,7 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
     setContactNotice(null);
     if (!contactPickerSupported) {
       setContactNotice(
-        'Browser ini belum mendukung akses Kontak HP langsung (fitur aktif di Chrome/Edge Android HTTPS). Gunakan tombol "Import .vcf" atau isi manual.',
+        'Browser ini belum mendukung akses Kontak HP langsung (fitur aktif di Chrome/Edge Android HTTPS). Gunakan tombol "Pilih Kontak di WA" atau isi manual.',
       );
       return;
     }
@@ -309,36 +309,7 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
         applyBulkContacts(picked);
       }
     } catch {
-      setContactNotice('Gagal membaca kontak HP. Pastikan izin kontak diizinkan atau gunakan Import .vcf.');
-    }
-  };
-
-  const handleVcfChange = async (
-    mode: 'single' | 'bulk',
-    e: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    setContactNotice(null);
-    try {
-      const text = await file.text();
-      const parsed = parseVcfContacts(text);
-      if (parsed.length === 0) {
-        setContactNotice('Tidak ada nama/nomor kontak yang terbaca dari file .vcf tersebut.');
-        return;
-      }
-      if (mode === 'single') {
-        const first = parsed[0];
-        if (first.name) setRecipientName(first.name);
-        if (first.phone) setRecipientPhone(first.phone);
-        setIsEdited(false);
-        setContactNotice('Kontak dari .vcf berhasil diisikan sementara (tidak disimpan di database).');
-      } else {
-        applyBulkContacts(parsed);
-      }
-    } catch {
-      setContactNotice('Gagal membaca file .vcf. Pastikan format file vCard valid.');
+      setContactNotice('Gagal membaca kontak HP. Pastikan izin kontak diizinkan atau gunakan tombol "Pilih Kontak di WA".');
     }
   };
 
@@ -613,21 +584,15 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
                   <BookUser className="w-3.5 h-3.5 shrink-0" />
                   <span>Ambil dari Kontak HP</span>
                 </button>
-                <input
-                  ref={singleVcfRef}
-                  type="file"
-                  accept=".vcf,text/vcard"
-                  onChange={(e) => void handleVcfChange('single', e)}
-                  className="hidden"
-                />
-                <button
-                  type="button"
-                  onClick={() => singleVcfRef.current?.click()}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-full border border-[#E4E2DD] bg-white text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap cursor-pointer"
+                <a
+                  href={singleWhatsappPickerHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-full border border-[#E4E2DD] bg-white text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap"
                 >
-                  <Upload className="w-3.5 h-3.5 text-[#2D4739] shrink-0" />
-                  <span>Import .vcf</span>
-                </button>
+                  <MessageCircle className="w-3.5 h-3.5 text-[#2D4739] shrink-0" />
+                  <span>Pilih Kontak di WA</span>
+                </a>
               </div>
             </div>
 
@@ -797,21 +762,6 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
                   >
                     <BookUser className="w-3.5 h-3.5 shrink-0" />
                     <span>Ambil dari Kontak HP</span>
-                  </button>
-                  <input
-                    ref={bulkVcfRef}
-                    type="file"
-                    accept=".vcf,text/vcard"
-                    onChange={(e) => void handleVcfChange('bulk', e)}
-                    className="hidden"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => bulkVcfRef.current?.click()}
-                    className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-full border border-[#E4E2DD] bg-white text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    <Upload className="w-3.5 h-3.5 text-[#2D4739] shrink-0" />
-                    <span>Import .vcf</span>
                   </button>
                 </div>
               </div>
