@@ -314,7 +314,7 @@ export function buildGoogleCalendarUrl(event: WeddingEventItem): string {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-export const PUBLIC_WEDDING_URL = 'https://anna-eko-wedding.vercel.app';
+export const PUBLIC_WEDDING_URL = 'https://cici-nazi-wedding.vercel.app';
 
 export function buildPersonalizedInviteUrl(baseUrl: string, guestName: string): string {
   const cleanBase = (baseUrl.trim() || PUBLIC_WEDDING_URL).replace(/\/+$/, '');

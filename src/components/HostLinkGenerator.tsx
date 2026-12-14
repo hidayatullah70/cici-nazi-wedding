@@ -82,7 +82,7 @@ const SESSION_LABELS: Record<SessionChoice, string> = {
 function getInitialBaseUrl(): string {
   try {
     const saved = window.localStorage.getItem(SAVED_PUBLIC_URL_KEY)?.trim();
-    if (saved) return saved;
+    if (saved && !saved.includes('cici-nazi-wedding.vercel.app')) return saved;
   } catch {
     // Ignore storage errors
   }
@@ -496,11 +496,10 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
           <button
             type="button"
             onClick={() => setActiveTab('single')}
-            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              activeTab === 'single'
+            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${activeTab === 'single'
                 ? 'border-[#2D4739] text-[#141413]'
                 : 'border-transparent text-[#6B6A66] hover:text-[#141413]'
-            }`}
+              }`}
           >
             <User className="w-4 h-4 shrink-0" />
             <span>Satu Tamu</span>
@@ -508,11 +507,10 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
           <button
             type="button"
             onClick={() => setActiveTab('bulk')}
-            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              activeTab === 'bulk'
+            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${activeTab === 'bulk'
                 ? 'border-[#2D4739] text-[#141413]'
                 : 'border-transparent text-[#6B6A66] hover:text-[#141413]'
-            }`}
+              }`}
           >
             <Users className="w-4 h-4 shrink-0" />
             <span>Banyak Tamu ({bulkGuests.length})</span>
@@ -520,11 +518,10 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
           <button
             type="button"
             onClick={() => setActiveTab('rsvp')}
-            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              activeTab === 'rsvp'
+            className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${activeTab === 'rsvp'
                 ? 'border-[#2D4739] text-[#141413]'
                 : 'border-transparent text-[#6B6A66] hover:text-[#141413]'
-            }`}
+              }`}
           >
             <FileSpreadsheet className="w-4 h-4 shrink-0" />
             <span>Rekap RSVP &amp; Drive ({rsvpStats.total})</span>
@@ -1056,9 +1053,8 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
                           </span>
                           <span className="text-xs text-[#6B6A66]">· {wish.relationship}</span>
                           <span
-                            className={`text-xs font-medium ${
-                              wish.attendance === 'hadir' ? 'text-[#2D4739]' : 'text-[#575652]'
-                            }`}
+                            className={`text-xs font-medium ${wish.attendance === 'hadir' ? 'text-[#2D4739]' : 'text-[#575652]'
+                              }`}
                           >
                             · {ATTENDANCE_LABELS[wish.attendance]}
                           </span>
