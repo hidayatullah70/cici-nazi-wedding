@@ -344,6 +344,7 @@ export function buildWhatsAppInvitationMessage(guestName: string, shareUrl: stri
     `• *Resepsi*: Sabtu, 29 Mei 2027 (11.00 – 15.00 WIB)`,
     `  Kediaman Mempelai Wanita - Poris Plawad Tangerang`,
     ``,
+    `Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara melalui pesan ini.`,
     `Buka undangan digital khusus untuk Anda melalui tautan berikut:`,
     `${shareUrl}`,
     ``,
