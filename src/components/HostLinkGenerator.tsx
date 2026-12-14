@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, type User as FirebaseUser } from 'firebase/auth';
 import {
   collection,
@@ -12,6 +12,7 @@ import {
 } from 'firebase/firestore';
 import {
   ArrowLeft,
+  BookUser,
   Check,
   Copy,
   Download,
@@ -23,6 +24,7 @@ import {
   MessageCircle,
   RefreshCw,
   Trash2,
+  Upload,
   User,
   Users,
 } from 'lucide-react';
@@ -51,6 +53,14 @@ import {
   buildWhatsAppInvitationMessage,
   PUBLIC_WEDDING_URL,
 } from '../lib/weddingData';
+import {
+  formatBulkGuestLine,
+  isContactPickerSupported,
+  parseBulkGuestLine,
+  parseVcfContacts,
+  pickPhoneContacts,
+  type PickedContact,
+} from '../lib/contactPicker';
 
 interface HostLinkGeneratorProps {
   onPreviewInvitation: (guestName?: string) => void;
@@ -112,6 +122,10 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
 
   // Copy feedback
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [contactNotice, setContactNotice] = useState<string | null>(null);
+  const singleVcfRef = useRef<HTMLInputElement | null>(null);
+  const bulkVcfRef = useRef<HTMLInputElement | null>(null);
+  const contactPickerSupported = useMemo(() => isContactPickerSupported(), []);
 
   // Live RSVP & Wishes state
   const [wishes, setWishes] = useState<WishRecord[]>([]);
@@ -240,18 +254,93 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
       .map((line) => line.trim())
       .filter((line) => line.length > 0)
       .slice(0, 200)
-      .map((name, idx) => {
+      .map((line, idx) => {
+        const { name, phone } = parseBulkGuestLine(line);
         const url = buildPersonalizedInviteUrl(baseUrl, name);
         const message = buildWhatsAppInvitationMessage(name, url);
         return {
           id: `${idx}-${name}`,
           name,
+          phone,
           url,
           message,
-          waHref: buildWhatsAppHref(message),
+          waHref: buildWhatsAppHref(message, phone),
         };
       });
   }, [bulkInput, baseUrl]);
+
+  const applyBulkContacts = (contacts: PickedContact[]) => {
+    if (contacts.length === 0) return;
+    const formatted = contacts.map(formatBulkGuestLine);
+    setBulkInput((prev) => {
+      const existing = prev
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean);
+      const merged = [...existing];
+      for (const line of formatted) {
+        if (!merged.includes(line)) {
+          merged.push(line);
+        }
+      }
+      return merged.join('\n');
+    });
+    setContactNotice(`${contacts.length} kontak ditambahkan sementara (tidak disimpan di database).`);
+  };
+
+  const handlePickContact = async (mode: 'single' | 'bulk') => {
+    setContactNotice(null);
+    if (!contactPickerSupported) {
+      setContactNotice(
+        'Browser ini belum mendukung akses Kontak HP langsung (fitur aktif di Chrome/Edge Android HTTPS). Gunakan tombol "Import .vcf" atau isi manual.',
+      );
+      return;
+    }
+    try {
+      const picked = await pickPhoneContacts(mode === 'bulk');
+      if (picked.length === 0) return;
+      if (mode === 'single') {
+        const first = picked[0];
+        if (first.name) setRecipientName(first.name);
+        if (first.phone) setRecipientPhone(first.phone);
+        setIsEdited(false);
+        setContactNotice('Kontak berhasil diisikan sementara (tidak disimpan di database).');
+      } else {
+        applyBulkContacts(picked);
+      }
+    } catch {
+      setContactNotice('Gagal membaca kontak HP. Pastikan izin kontak diizinkan atau gunakan Import .vcf.');
+    }
+  };
+
+  const handleVcfChange = async (
+    mode: 'single' | 'bulk',
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setContactNotice(null);
+    try {
+      const text = await file.text();
+      const parsed = parseVcfContacts(text);
+      if (parsed.length === 0) {
+        setContactNotice('Tidak ada nama/nomor kontak yang terbaca dari file .vcf tersebut.');
+        return;
+      }
+      if (mode === 'single') {
+        const first = parsed[0];
+        if (first.name) setRecipientName(first.name);
+        if (first.phone) setRecipientPhone(first.phone);
+        setIsEdited(false);
+        setContactNotice('Kontak dari .vcf berhasil diisikan sementara (tidak disimpan di database).');
+      } else {
+        applyBulkContacts(parsed);
+      }
+    } catch {
+      setContactNotice('Gagal membaca file .vcf. Pastikan format file vCard valid.');
+    }
+  };
 
   const copyText = async (id: string, text: string) => {
     try {
@@ -506,6 +595,48 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
 
         {activeTab === 'single' && (
           <div className="mt-6 bg-white border border-[#E4E2DD] p-6 sm:p-8 space-y-6">
+            <div className="p-4 bg-[#FAF9F7] border border-[#E4E2DD] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-[#141413]">
+                  Isi Otomatis dari Kontak HP / WhatsApp
+                </p>
+                <p className="text-[11px] text-[#6B6A66] mt-0.5">
+                  Sekali pakai di perangkat Anda — kontak tidak disimpan di database.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => void handlePickContact('single')}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-full bg-[#2D4739] text-white text-xs font-medium hover:bg-[#1F352B] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <BookUser className="w-3.5 h-3.5 shrink-0" />
+                  <span>Ambil dari Kontak HP</span>
+                </button>
+                <input
+                  ref={singleVcfRef}
+                  type="file"
+                  accept=".vcf,text/vcard"
+                  onChange={(e) => void handleVcfChange('single', e)}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => singleVcfRef.current?.click()}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-full border border-[#E4E2DD] bg-white text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <Upload className="w-3.5 h-3.5 text-[#2D4739] shrink-0" />
+                  <span>Import .vcf</span>
+                </button>
+              </div>
+            </div>
+
+            {contactNotice && (
+              <p className="text-xs text-[#32312E] bg-[#F2F1EE] border border-[#E4E2DD] px-3.5 py-2.5">
+                {contactNotice}
+              </p>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
                 <label
@@ -645,19 +776,58 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
 
         {activeTab === 'bulk' && (
           <div className="mt-6 space-y-6">
-            <div className="bg-white border border-[#E4E2DD] p-6">
-              <label
-                htmlFor="bulk-guest-list"
-                className="block text-xs font-medium text-[#141413] mb-1.5"
-              >
-                Daftar Nama Tamu (tulis 1 nama per baris)
-              </label>
+            <div className="bg-white border border-[#E4E2DD] p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <label
+                    htmlFor="bulk-guest-list"
+                    className="block text-xs font-medium text-[#141413]"
+                  >
+                    Daftar Nama Tamu (1 tamu per baris, opsional: Nama | Nomor WA)
+                  </label>
+                  <p className="text-[11px] text-[#6B6A66] mt-0.5">
+                    Kontak yang diambil hanya sementara di layar ini (tidak disimpan di database).
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => void handlePickContact('bulk')}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-full bg-[#2D4739] text-white text-xs font-medium hover:bg-[#1F352B] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <BookUser className="w-3.5 h-3.5 shrink-0" />
+                    <span>Ambil dari Kontak HP</span>
+                  </button>
+                  <input
+                    ref={bulkVcfRef}
+                    type="file"
+                    accept=".vcf,text/vcard"
+                    onChange={(e) => void handleVcfChange('bulk', e)}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => bulkVcfRef.current?.click()}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-full border border-[#E4E2DD] bg-white text-xs font-medium text-[#141413] hover:bg-[#F2F1EE] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <Upload className="w-3.5 h-3.5 text-[#2D4739] shrink-0" />
+                    <span>Import .vcf</span>
+                  </button>
+                </div>
+              </div>
+
+              {contactNotice && (
+                <p className="text-xs text-[#32312E] bg-[#F2F1EE] border border-[#E4E2DD] px-3.5 py-2.5">
+                  {contactNotice}
+                </p>
+              )}
+
               <textarea
                 id="bulk-guest-list"
                 rows={6}
                 value={bulkInput}
                 onChange={(e) => setBulkInput(e.target.value)}
-                placeholder={'Bapak Hendra & Keluarga\nIbu Rina Sari\nMas Dimas & Partner'}
+                placeholder={'Bapak Hendra & Keluarga | 081234567890\nIbu Rina Sari\nMas Dimas & Partner | 081298765432'}
                 className="w-full px-3.5 py-3 bg-[#FAF9F7] border border-[#E4E2DD] text-sm leading-relaxed text-[#141413] placeholder:text-[#9A9891] focus:outline-none focus:border-[#2D4739]"
               />
             </div>
@@ -674,11 +844,16 @@ export function HostLinkGenerator({ onPreviewInvitation }: HostLinkGeneratorProp
                     className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
                   >
                     <div className="min-w-0">
-                      <div className="flex items-baseline gap-2.5">
+                      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                         <span className="font-mono text-xs text-[#6B6A66] tabular-nums">
                           {String(index + 1).padStart(2, '0')}.
                         </span>
                         <p className="font-medium text-sm text-[#141413] truncate">{guest.name}</p>
+                        {guest.phone && (
+                          <span className="font-mono text-[11px] text-[#2D4739] bg-[#F2F1EE] px-2 py-0.5 rounded-full">
+                            {guest.phone}
+                          </span>
+                        )}
                       </div>
                       <p className="mt-1 font-mono text-[11px] text-[#6B6A66] truncate pl-7">
                         {guest.url}
